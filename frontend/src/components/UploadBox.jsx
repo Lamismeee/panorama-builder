@@ -58,8 +58,7 @@ function UploadBox({ onFilesSelected }) {
         <span className="upload-icon" aria-hidden="true">
           ↑
         </span>
-        <h3>Kéo thả ảnh vào đây</h3>
-        <p>Hoặc bấm để chọn ảnh từ máy tính</p>
+        <p>Kéo và thả ảnh vào đây</p>
         <button
           type="button"
           className="btn btn-primary"
@@ -71,7 +70,7 @@ function UploadBox({ onFilesSelected }) {
           Chọn ảnh
         </button>
         <small>
-          Hỗ trợ JPG, JPEG, PNG. Cần ít nhất 2 ảnh có vùng chồng lấp.
+          Cần ít nhất 2 ảnh có vùng chồng lấp.
         </small>
       </div>
     </section>
