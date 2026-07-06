@@ -230,7 +230,7 @@ img {
 
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 760px);
+  grid-template-columns: minmax(0, 980px);
   justify-content: center;
   gap: 20px;
   margin-top: 20px;

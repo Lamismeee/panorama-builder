@@ -1,0 +1,14 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Runtime uploads/results (giữ thư mục qua .gitkeep, không commit ảnh test)
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/results/*
+!backend/results/.gitkeep
+
+# Node
+frontend/node_modules/
+frontend/dist/
