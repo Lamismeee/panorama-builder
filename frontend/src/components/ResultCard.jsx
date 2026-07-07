@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
+import { downloadImageFile } from "../services/api";
+
 
 const MIN_SCALE = 1;
 const MAX_SCALE = 6;
 const ZOOM_STEP = 0.25;
 
 
-function ResultCard({ resultUrl, onReset }) {
+function ResultCard({ resultFilename, resultUrl, onReset }) {
   const [scale, setScale] = useState(MIN_SCALE);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -166,6 +168,25 @@ function ResultCard({ resultUrl, onReset }) {
     await viewerRef.current.requestFullscreen();
   };
 
+  const handleDownload = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!resultUrl) {
+      return;
+    }
+
+    try {
+      await downloadImageFile(
+        resultUrl,
+        resultFilename || "panorama-result.jpg",
+      );
+    } catch (error) {
+      console.error(error);
+      alert("Khong the tai anh Panorama. Vui long thu lai.");
+    }
+  };
+
   return (
     <section className={`result-card glass-card${resultUrl ? " has-result" : ""}`}>
       <div className="result-heading">
@@ -229,13 +250,13 @@ function ResultCard({ resultUrl, onReset }) {
           </div>
           <p className="result-success">Ghép ảnh thành công.</p>
           <div className="result-actions">
-            <a
+            <button
+              type="button"
               className="btn btn-primary"
-              href={resultUrl}
-              download="panorama.jpg"
+              onClick={handleDownload}
             >
               Tải ảnh Panorama
-            </a>
+            </button>
             <button className="btn btn-secondary" type="button" onClick={onReset}>
               Ghép ảnh khác
             </button>

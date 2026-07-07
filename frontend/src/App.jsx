@@ -22,6 +22,7 @@ const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png"]);
 function App() {
   const [files, setFiles] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [resultFilename, setResultFilename] = useState("");
   const [resultUrl, setResultUrl] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isGuideOpen, setIsGuideOpen] = useState(false);
@@ -60,6 +61,7 @@ function App() {
     });
 
     setResultUrl("");
+    setResultFilename("");
   };
 
   const handleRemoveFile = (index) => {
@@ -67,6 +69,7 @@ function App() {
       currentFiles.filter((_, fileIndex) => fileIndex !== index),
     );
     setResultUrl("");
+    setResultFilename("");
     setErrorMessage("");
   };
 
@@ -79,6 +82,7 @@ function App() {
     setIsLoading(true);
     setErrorMessage("");
     setResultUrl("");
+    setResultFilename("");
 
     try {
       const response = await stitchImages(files);
@@ -88,6 +92,7 @@ function App() {
       }
 
       setResultUrl(buildImageUrl(response.data.result_url));
+      setResultFilename(response.data.result_filename || "");
     } catch (error) {
       setErrorMessage(
         error.response?.data?.message ||
@@ -102,6 +107,7 @@ function App() {
   const handleClear = async () => {
     setFiles([]);
     setResultUrl("");
+    setResultFilename("");
     setErrorMessage("");
 
     try {
@@ -149,7 +155,11 @@ function App() {
                 onClose={() => setErrorMessage("")}
               />
             )}
-            <ResultCard resultUrl={resultUrl} onReset={handleReset} />
+            <ResultCard
+              resultFilename={resultFilename}
+              resultUrl={resultUrl}
+              onReset={handleReset}
+            />
           </aside>
         </section>
       </main>

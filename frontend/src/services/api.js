@@ -27,3 +27,26 @@ export const buildImageUrl = (path) => {
   if (!path) return "";
   return `${API_BASE_URL}${path}`;
 };
+
+
+export const downloadImageFile = async (
+  imageUrl,
+  filename = "panorama-result.jpg",
+) => {
+  const response = await fetch(imageUrl);
+
+  if (!response.ok) {
+    throw new Error("Khong the tai anh Panorama.");
+  }
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = objectUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(objectUrl);
+};
